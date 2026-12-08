@@ -11,6 +11,39 @@ import { Card, CardContent } from '@/components/ui/card';
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle,
 } from '@/components/ui/dialog';
+import StudyCalendar from '@/components/StudyCalendar';
+import StudyNotes from '@/components/StudyNotes';
+import InterviewSimulator from '@/components/InterviewSimulator';
+import SkillGraphVisualizer from '@/components/SkillGraphVisualizer';
+import VideoLearningPlayer from '@/components/VideoLearningPlayer';
+import MaterialDownloadCenter from '@/components/MaterialDownloadCenter';
+import KnowledgeBase from '@/components/KnowledgeBase';
+import StudyPartnerMatch from '@/components/StudyPartnerMatch';
+import StudyGroups from '@/components/StudyGroups';
+import Community from '@/components/Community';
+import CommunityFeed from '@/components/CommunityFeed';
+import ResourceRecommendation from '@/components/ResourceRecommendation';
+import PlanTemplates from '@/components/PlanTemplates';
+import JobFairCalendar from '@/components/JobFairCalendar';
+import InterviewQuestionBank from '@/components/InterviewQuestionBank';
+import ProjectShowcase from '@/components/ProjectShowcase';
+import LearningPathCompare from '@/components/LearningPathCompare';
+import IndustryTrend from '@/components/IndustryTrend';
+import SalaryExplorer from '@/components/SalaryExplorer';
+import CertificationGuide from '@/components/CertificationGuide';
+import ExamCountdown from '@/components/ExamCountdown';
+import InternshipTracker from '@/components/InternshipTracker';
+import CareerMap from '@/components/CareerMap';
+import CoursePlanner from '@/components/CoursePlanner';
+import StudyPlanExporter from '@/components/StudyPlanExporter';
+import PeerReview from '@/components/PeerReview';
+import CareerRoleModel from '@/components/CareerRoleModel';
+import InterviewTips from '@/components/InterviewTips';
+import PortfolioGallery from '@/components/PortfolioGallery';
+import StudyBuddyFinder from '@/components/StudyBuddyFinder';
+import MentorSystem from '@/components/MentorSystem';
+import ResourceLibrary from '@/components/ResourceLibrary';
+import Leaderboard from '@/components/Leaderboard';
 import {
   Code2, Brain, Cpu, Layout, BarChart2, Bug, Server, Database,
   Search, ChevronRight, Banknote, GraduationCap, TrendingUp, X,
@@ -258,6 +291,171 @@ const DiscoverPage: React.FC = () => {
             })}
           </div>
         )}
+      </div>
+
+      {/* 学习日历 */}
+      <div className="px-4 mt-6">
+        <StudyCalendar />
+      </div>
+
+      {/* 学习笔记 */}
+      <div className="px-4 mt-6">
+        <StudyNotes />
+      </div>
+
+      {/* 面试模拟 */}
+      <div className="px-4 mt-6">
+        <InterviewSimulator />
+      </div>
+
+      {/* 技能图谱 */}
+      <div className="px-4 mt-6">
+        <SkillGraphVisualizer />
+      </div>
+
+      {/* 视频学习 */}
+      <div className="px-4 mt-6">
+        <VideoLearningPlayer />
+      </div>
+
+      {/* 资料下载中心 */}
+      <div className="px-4 mt-6">
+        <MaterialDownloadCenter />
+      </div>
+
+      {/* 知识库 */}
+      <div className="px-4 mt-6">
+        <KnowledgeBase />
+      </div>
+
+      {/* 学习伙伴匹配 */}
+      <div className="px-4 mt-6">
+        <StudyPartnerMatch />
+      </div>
+
+      {/* 学习小组 */}
+      <div className="px-4 mt-6">
+        <StudyGroups />
+      </div>
+
+      {/* 学习社区 */}
+      <div className="px-4 mt-6">
+        <Community />
+      </div>
+
+      {/* 学习动态 */}
+      <div className="px-4 mt-6">
+        <CommunityFeed />
+      </div>
+
+      {/* 学习资源推荐 */}
+      <div className="px-4 mt-6">
+        <ResourceRecommendation />
+      </div>
+
+      {/* 导师推荐 */}
+      <div className="px-4 mt-6">
+        <MentorSystem />
+      </div>
+
+      {/* 学习资源库 */}
+      <div className="px-4 mt-6">
+        <ResourceLibrary />
+      </div>
+
+      {/* 学习排行榜 */}
+      <div className="px-4 mt-6">
+        <Leaderboard />
+      </div>
+
+      {/* 计划模板 */}
+      <div className="px-4 mt-6">
+        <PlanTemplates />
+      </div>
+
+      {/* 招聘会日历 */}
+      <div className="px-4 mt-6">
+        <JobFairCalendar />
+      </div>
+
+      {/* 面试题库 */}
+      <div className="px-4 mt-6">
+        <InterviewQuestionBank />
+      </div>
+
+      {/* 项目展示墙 */}
+      <div className="px-4 mt-6">
+        <ProjectShowcase />
+      </div>
+
+      {/* 路径对比 */}
+      <div className="px-4 mt-6">
+        <LearningPathCompare />
+      </div>
+
+      {/* 行业趋势 */}
+      <div className="px-4 mt-6">
+        <IndustryTrend />
+      </div>
+
+      {/* 薪资探索 */}
+      <div className="px-4 mt-6">
+        <SalaryExplorer />
+      </div>
+
+      {/* 认证指南 */}
+      <div className="px-4 mt-6">
+        <CertificationGuide />
+      </div>
+
+      {/* 考试倒计时 */}
+      <div className="px-4 mt-6">
+        <ExamCountdown />
+      </div>
+
+      {/* 实习追踪 */}
+      <div className="px-4 mt-6">
+        <InternshipTracker />
+      </div>
+
+      {/* 职业地图 */}
+      <div className="px-4 mt-6">
+        <CareerMap />
+      </div>
+
+      {/* 课程规划 */}
+      <div className="px-4 mt-6">
+        <CoursePlanner />
+      </div>
+
+      {/* 计划导出 */}
+      <div className="px-4 mt-6">
+        <StudyPlanExporter />
+      </div>
+
+      {/* 同伴互评 */}
+      <div className="px-4 mt-6">
+        <PeerReview />
+      </div>
+
+      {/* 职业榜样 */}
+      <div className="px-4 mt-6">
+        <CareerRoleModel />
+      </div>
+
+      {/* 面试技巧 */}
+      <div className="px-4 mt-6">
+        <InterviewTips />
+      </div>
+
+      {/* 作品集画廊 */}
+      <div className="px-4 mt-6">
+        <PortfolioGallery />
+      </div>
+
+      {/* 学伴查找 */}
+      <div className="px-4 mt-6">
+        <StudyBuddyFinder />
       </div>
 
       {/* 岗位详情弹窗 */}

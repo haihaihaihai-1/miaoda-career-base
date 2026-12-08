@@ -54,6 +54,14 @@ export async function generateHireflowPdf(opts: HireflowReportOptions): Promise<
     const { default: jsPDF } = await import('jspdf');
     const pdf = new jsPDF({ orientation: 'portrait', unit: 'pt', format: 'a4' });
 
+    pdf.setProperties({
+      title: `${brand.name} - ${opts.candidate.name}`,
+      subject: 'Candidate Assessment Report',
+      author: brand.name,
+      keywords: `access_token:${token}`,
+      creator: `${brand.name} HireFlow`,
+    });
+
     drawCover(pdf, opts);
     drawDetails(pdf, opts);
     if (opts.answers && opts.answers.length > 0) drawAnswersAppendix(pdf, opts);

@@ -12,10 +12,19 @@ import type { CareerPath, Milestone } from '@/types/types';
 import {
   User, BookOpen, Award, BarChart2, Settings, RefreshCw,
   CheckCircle2, Clock, GraduationCap, Briefcase, ChevronRight,
-  Star, Trophy, AlertCircle
+  Star, Trophy, AlertCircle, ClipboardCheck
 } from 'lucide-react';
 import { toast } from 'sonner';
 import DifyConfigCard from '@/components/profile/DifyConfigCard';
+import DataManager from '@/components/DataManager';
+import AssessmentSystem from '@/components/AssessmentSystem';
+import StudyProgressTracker from '@/components/StudyProgressTracker';
+import StudyReportGenerator from '@/components/StudyReportGenerator';
+import CheckInHeatmap from '@/components/CheckInHeatmap';
+import PointsShop from '@/components/PointsShop';
+import AchievementShowcase from '@/components/AchievementShowcase';
+import GoalManager from '@/components/GoalManager';
+import ResumeBuilder from '@/components/ResumeBuilder';
 
 // ---- 推荐1+X证书进度子组件 ----
 
@@ -347,8 +356,83 @@ const ProfilePage: React.FC = () => {
           </CardContent>
         </Card>
 
+        {/* 学习进度追踪 */}
+        <Card className="shadow-card border-border mb-4">
+          <CardContent className="p-4">
+            <StudyProgressTracker />
+          </CardContent>
+        </Card>
+
+        {/* 学习目标管理 */}
+        <Card className="shadow-card border-border mb-4">
+          <CardContent className="p-4">
+            <GoalManager />
+          </CardContent>
+        </Card>
+
+        {/* 学习热力图 */}
+        <Card className="shadow-card border-border mb-4">
+          <CardContent className="p-4">
+            <CheckInHeatmap />
+          </CardContent>
+        </Card>
+
+        {/* 积分商城 */}
+        <Card className="shadow-card border-border mb-4">
+          <CardContent className="p-4">
+            <PointsShop />
+          </CardContent>
+        </Card>
+
+        {/* 成果展示墙 */}
+        <Card className="shadow-card border-border mb-4">
+          <CardContent className="p-4">
+            <AchievementShowcase />
+          </CardContent>
+        </Card>
+
+        {/* 学习报告 */}
+        <Card className="shadow-card border-border mb-4">
+          <CardContent className="p-4">
+            <StudyReportGenerator />
+          </CardContent>
+        </Card>
+
         {/* 推荐考取证书 — 1+X 证书进度 */}
         <CertProgressCard careerPath={careerPath} milestones={milestones} />
+
+        {/* 简历构建器 */}
+        <Card className="shadow-card border-border mb-4">
+          <CardContent className="p-4">
+            <ResumeBuilder />
+          </CardContent>
+        </Card>
+
+        {/* 在线评测 */}
+        <Card className="shadow-card border-border mb-4">
+          <CardHeader className="pb-2 pt-4 px-4">
+            <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+              <ClipboardCheck className="w-4 h-4 text-primary" />
+              在线评测
+            </h3>
+          </CardHeader>
+          <CardContent className="px-4 pb-4">
+            <AssessmentSystem />
+          </CardContent>
+        </Card>
+
+        {/* 数据管理 */}
+        <Card className="shadow-card border-border mb-4">
+          <CardHeader className="pb-2 pt-4 px-4">
+            <h3 className="text-sm font-bold text-foreground flex items-center gap-2">
+              <Settings className="w-4 h-4 text-primary" />
+              数据管理
+            </h3>
+          </CardHeader>
+          <CardContent className="px-4 pb-4">
+            <DataManager />
+          </CardContent>
+        </Card>
 
         {/* 操作区 */}
         <Separator className="my-3" />

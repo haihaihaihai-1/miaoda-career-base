@@ -96,6 +96,7 @@ export function buildWatermarkText(opts: {
 }): { text: string; subText: string } {
   const parts = [opts.brand];
   if (opts.candidateName) parts.push(opts.candidateName);
+  if (opts.token) parts.push(opts.token.slice(-6));
   const text = parts.join(' · ');
   const ts = new Date().toLocaleString('zh-CN', { hour12: false });
   const subText = `${ts}${opts.token ? `  ·  ${opts.token}` : ''}`;

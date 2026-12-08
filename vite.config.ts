@@ -28,6 +28,10 @@ export default defineConfig(({ mode }) => ({
     target: "es2020",
     sourcemap: mode !== "production",
     chunkSizeWarningLimit: 700,
+    // 启用 CSS 代码分割
+    cssCodeSplit: true,
+    // 启用 brotli 压缩
+    reportCompressedSize: true,
     rollupOptions: {
       // @sentry/react 是可选依赖（仅在 VITE_SENTRY_DSN 配置时使用），
       // 显式声明 external 让 rollup 跳过解析，避免未装包时构建失败
@@ -52,5 +56,14 @@ export default defineConfig(({ mode }) => ({
         },
       },
     },
+  },
+  // 优化依赖预构建
+  optimizeDeps: {
+    include: [
+      "react",
+      "react-dom",
+      "react-router-dom",
+      "@tanstack/react-query",
+    ],
   },
 }));

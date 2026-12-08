@@ -163,3 +163,19 @@ export interface RadarDataPoint {
   value: number; // 0-100
   maxValue: number;
 }
+
+/** 学习打卡记录 */
+export interface CheckInRecord {
+  date: string; // ISO 日期字符串 YYYY-MM-DD
+  milestoneId?: number; // 关联的里程碑ID（可选）
+  note?: string; // 打卡备注
+  duration?: number; // 学习时长（分钟）
+}
+
+/** 学习打卡统计 */
+export interface CheckInStats {
+  totalDays: number; // 总打卡天数
+  currentStreak: number; // 当前连续打卡天数
+  longestStreak: number; // 最长连续打卡天数
+  records: CheckInRecord[]; // 所有打卡记录
+}

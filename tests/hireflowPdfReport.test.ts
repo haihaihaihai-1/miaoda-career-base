@@ -23,6 +23,7 @@ function MockPdfCtor() {
     restoreGraphicsState: vi.fn(),
     setGState: vi.fn(),
     GState: vi.fn(),
+    setProperties: vi.fn(),
     save: mockSave,
     splitTextToSize: vi.fn((s: string) => [s]),
   };

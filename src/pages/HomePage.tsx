@@ -24,7 +24,31 @@ import { toast } from 'sonner';
 import { generatePdfReport } from '@/services/pdfReport';
 import CertBanner from '@/components/home/CertBanner';
 import ShareCardModal from '@/components/home/ShareCardModal';
+import MilestoneNotes from '@/components/MilestoneNotes';
+import CheckInButton from '@/components/CheckInButton';
+import CheckInCalendar from '@/components/CheckInCalendar';
+import ReminderManager from '@/components/ReminderManager';
+import AIRecommendations from '@/components/AIRecommendations';
+import AchievementBadges from '@/components/AchievementBadges';
+import StudyDashboard from '@/components/StudyDashboard';
+import DailyQuestion from '@/components/DailyQuestion';
+import CareerPathVisualizer from '@/components/CareerPathVisualizer';
+import NotificationCenter from '@/components/NotificationCenter';
+import AIStudyAssistant from '@/components/AIStudyAssistant';
+import ChallengeSystem from '@/components/ChallengeSystem';
+import LearningAnalyticsDashboard from '@/components/LearningAnalyticsDashboard';
+import LearningPathPlanner from '@/components/LearningPathPlanner';
+import StudyTimer from '@/components/StudyTimer';
+import CareerAssessment from '@/components/CareerAssessment';
+import SkillChallenge from '@/components/SkillChallenge';
+import CareerMentorChat from '@/components/CareerMentorChat';
+import SkillAssessment from '@/components/SkillAssessment';
+import CareerPlanAI from '@/components/CareerPlanAI';
+import DailyChallenge from '@/components/DailyChallenge';
+import LearningPlaylist from '@/components/LearningPlaylist';
+import SkillTreeViewer from '@/components/SkillTreeViewer';
 import ConfettiEffect from '@/components/home/ConfettiEffect';
+import { useCheckIn } from '@/lib/checkIn';
 
 // ---- 5维度评分逻辑 ----
 const ROLE_DIM_REQUIRED: Record<string, [number, number, number, number, number]> = {
@@ -170,6 +194,11 @@ const MilestoneDetail: React.FC<{ milestone: Milestone; onClose: () => void }> =
             : '请先完成进行中的里程碑，完成后将解锁本阶段内容。'}
       </p>
     </div>
+
+    {/* 学习笔记 */}
+    <div className="mt-4">
+      <MilestoneNotes milestoneId={milestone.id} />
+    </div>
   </div>
 );
 
@@ -203,6 +232,7 @@ const PRESET_CARDS = [
 
 const HomePage: React.FC = () => {
   const { student, careerPath, milestones, setActiveTab, isDemo, completeMilestone, loadPreset, aiLoading, aiLoadingStep } = useApp();
+  const { stats: checkInStats } = useCheckIn();
   const [selectedMilestone, setSelectedMilestone] = useState<Milestone | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [panelOpen, setPanelOpen] = useState(false);
@@ -356,7 +386,7 @@ const HomePage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-full bg-background pb-6">
+    <div className="min-h-full bg-background pb-6 lg:pb-8">
       {/* 1+X证书报名提醒 Banner */}
       <CertBanner careerPath={careerPath} milestones={milestones} />
 
@@ -402,6 +432,10 @@ const HomePage: React.FC = () => {
                 <span className="text-lg font-bold text-white leading-none">{matchRate}%</span>
                 <span className="text-[9px] text-white/70 leading-none mt-0.5">匹配度</span>
               </div>
+              {/* 提醒管理 */}
+              <ReminderManager />
+              {/* 打卡按钮 */}
+              <CheckInButton />
               {/* 导出PDF + 分享按钮 */}
               <div className="flex flex-col items-center gap-1.5">
                 <Button
@@ -439,7 +473,7 @@ const HomePage: React.FC = () => {
         </div>
 
         {/* 内容区（两列：时间轴 + 桌面侧边面板） */}
-        <div className="px-4 -mt-3 flex gap-4">
+        <div className="px-4 lg:px-6 -mt-3 flex gap-4 lg:gap-6 max-w-7xl mx-auto">
           {/* 左侧主内容 */}
           <div className="flex-1 min-w-0">
             {/* 统计卡片 */}
@@ -456,6 +490,63 @@ const HomePage: React.FC = () => {
               ))}
             </div>
 
+            {/* 学习路径可视化 */}
+            <CareerPathVisualizer />
+
+            {/* 通知中心 */}
+            <NotificationCenter />
+
+            {/* AI 学习助手 */}
+            <AIStudyAssistant />
+
+            {/* 学习计时器 */}
+            <StudyTimer />
+
+            {/* 学习挑战 */}
+            <ChallengeSystem />
+
+            {/* 学习数据分析 */}
+            <LearningAnalyticsDashboard />
+
+            {/* 学习路径规划 */}
+            <LearningPathPlanner />
+
+            {/* 职业测评 */}
+            <CareerAssessment />
+
+            {/* 技能挑战赛 */}
+            <SkillChallenge />
+
+            {/* 职场导师对话 */}
+            <CareerMentorChat />
+
+            {/* 技能测评 */}
+            <SkillAssessment />
+
+            {/* AI职业规划 */}
+            <CareerPlanAI />
+
+            {/* 每日挑战 */}
+            <DailyChallenge />
+
+            {/* 学习播放列表 */}
+            <LearningPlaylist />
+
+            {/* 技能树浏览器 */}
+            <SkillTreeViewer />
+
+            {/* 每日一题 */}
+            <DailyQuestion />
+
+            {/* 学习统计仪表盘 */}
+            <StudyDashboard />
+
+            {/* 成就徽章 */}
+            <AchievementBadges />
+
+            {/* AI 智能推荐 */}
+            <AIRecommendations />
+
             {/* 5维雷达图 */}
             <Card className="shadow-card border-border mb-4">
               <CardContent className="p-4">
@@ -464,6 +555,13 @@ const HomePage: React.FC = () => {
                   能力差距分析
                 </h3>
                 <RadarChart5D data={dim5Data} size={230} />
+              </CardContent>
+            </Card>
+
+            {/* 打卡日历 */}
+            <Card className="shadow-card border-border mb-4">
+              <CardContent className="p-4">
+                <CheckInCalendar records={checkInStats.records} />
               </CardContent>
             </Card>
 
@@ -556,9 +654,9 @@ const HomePage: React.FC = () => {
           {panelOpen && selectedMilestone && (
             <aside
               className={cn(
-                'hidden md:flex flex-col w-80 shrink-0',
+                'hidden md:flex flex-col w-80 lg:w-96 shrink-0',
                 'sticky top-4 self-start max-h-[calc(100vh-5rem)] overflow-y-auto',
-                'rounded-2xl border border-border bg-card shadow-lg p-4',
+                'rounded-2xl border border-border bg-card shadow-lg p-4 lg:p-6',
                 'animate-slide-up'
               )}
             >

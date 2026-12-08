@@ -68,6 +68,7 @@ export interface Assessment {
   candidate_id: string;
   assessor_id?: string;
   job_position_id?: string;
+  access_token?: string;
   stage: InterviewStage;
   answers: AssessmentAnswer[];
   ai_dialogue_summary?: string;

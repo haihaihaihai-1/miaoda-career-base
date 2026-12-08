@@ -26,19 +26,26 @@ describe('generateAccessToken', () => {
 });
 
 describe('buildWatermarkText', () => {
-  it('包含 brand + 候选人姓名', () => {
+  it('包含 brand + 候选人姓名 + token后6位', () => {
     const r = buildWatermarkText({
       brand: 'HireFlow',
       candidateName: 'Alice',
-      token: 'rep-xxx',
+      token: 'rep-abc123xyz',
     });
     expect(r.text).toContain('HireFlow');
     expect(r.text).toContain('Alice');
-    expect(r.subText).toContain('rep-xxx');
+    expect(r.text).toContain('123xyz');
+    expect(r.subText).toContain('rep-abc123xyz');
   });
-  it('无候选人姓名时只 brand', () => {
-    const r = buildWatermarkText({ brand: 'Brand-X' });
-    expect(r.text).toBe('Brand-X');
+  it('无候选人姓名时只 brand + token后6位', () => {
+    const r = buildWatermarkText({ brand: 'Brand-X', token: 'mc-abc123def' });
+    expect(r.text).toContain('Brand-X');
+    expect(r.text).toContain('123def');
+    expect(r.subText).toContain('mc-abc123def');
+  });
+  it('无 token 时只 brand + 姓名', () => {
+    const r = buildWatermarkText({ brand: 'Brand-X', candidateName: 'Bob' });
+    expect(r.text).toBe('Brand-X · Bob');
     expect(r.subText).toBeTruthy();
   });
 });
